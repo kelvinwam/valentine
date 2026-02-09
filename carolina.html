@@ -1,0 +1,617 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Will You Be My Valentine? ❤️</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Georgia', serif;
+            overflow-x: hidden;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+        }
+
+        /* Floating hearts and petals animation */
+        .floating-hearts {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1;
+            overflow: hidden;
+        }
+
+        .heart, .petal {
+            position: absolute;
+            opacity: 0;
+            animation: float-up 8s infinite ease-in;
+        }
+
+        .heart {
+            color: #ff1744;
+            font-size: 20px;
+        }
+
+        .petal {
+            width: 10px;
+            height: 10px;
+            background: radial-gradient(circle, #ff6b9d, #ffa0c9);
+            border-radius: 50% 0 50% 0;
+            transform: rotate(45deg);
+        }
+
+        @keyframes float-up {
+            0% {
+                transform: translateY(100vh) rotate(0deg);
+                opacity: 0;
+            }
+            10% {
+                opacity: 1;
+            }
+            90% {
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(-100px) rotate(360deg);
+                opacity: 0;
+            }
+        }
+
+        /* Container */
+        .container {
+            position: relative;
+            z-index: 2;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 40px 20px;
+        }
+
+        /* Header section with background image */
+        .hero-section {
+            background: url("background.jpg") center/cover;
+            height: 500px;
+            border-radius: 30px;
+            position: relative;
+            overflow: hidden;
+            margin-bottom: 50px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+        }
+
+        .hero-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(135deg, rgba(255, 23, 68, 0.7), rgba(255, 105, 180, 0.6));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-direction: column;
+            text-align: center;
+            padding: 20px;
+        }
+
+        .hero-section h1 {
+            font-size: 4rem;
+            color: white;
+            text-shadow: 2px 2px 10px rgba(0, 0, 0, 0.5);
+            margin-bottom: 20px;
+            animation: pulse 2s infinite;
+        }
+
+        .hero-section p {
+            font-size: 1.5rem;
+            color: white;
+            text-shadow: 1px 1px 5px rgba(0, 0, 0, 0.5);
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+
+        /* Glassmorphism cards */
+        .glass-card {
+            background: rgba(255, 255, 255, 0.15);
+            backdrop-filter: blur(10px);
+            border-radius: 25px;
+            padding: 40px;
+            margin-bottom: 30px;
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+            color: white;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .glass-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 12px 40px rgba(0, 0, 0, 0.2);
+        }
+
+        .glass-card h2 {
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+            color: #ffe0e9;
+            text-align: center;
+        }
+
+        .glass-card p {
+            font-size: 1.2rem;
+            line-height: 1.8;
+            text-align: center;
+            color: #fff;
+        }
+
+        /* Photo section */
+        .photo-section {
+            background: rgba(255, 255, 255, 0.2);
+            backdrop-filter: blur(15px);
+            border-radius: 25px;
+            padding: 50px;
+            margin-bottom: 30px;
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            text-align: center;
+        }
+
+        .photo-section h2 {
+            font-size: 2.5rem;
+            margin-bottom: 30px;
+            color: #ffe0e9;
+        }
+
+        .photo-container {
+            width: 300px;
+            height: 300px;
+            margin: 0 auto;
+            border-radius: 50%;
+            overflow: hidden;
+            border: 5px solid rgba(255, 255, 255, 0.5);
+            box-shadow: 0 10px 40px rgba(255, 23, 68, 0.4);
+            position: relative;
+        }
+
+        .photo-container img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .photo-placeholder {
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, #ff6b9d, #ffa0c9);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+            color: white;
+            text-align: center;
+            padding: 20px;
+        }
+
+        /* Valentine question card */
+        .valentine-card {
+            background: rgba(255, 255, 255, 0.25);
+            backdrop-filter: blur(15px);
+            border-radius: 25px;
+            padding: 50px;
+            margin-bottom: 30px;
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            text-align: center;
+        }
+
+        .valentine-card h2 {
+            font-size: 3rem;
+            margin-bottom: 30px;
+            color: #ffe0e9;
+        }
+
+        .button-container {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            padding: 15px 40px;
+            font-size: 1.3rem;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: bold;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .btn-yes {
+            background: linear-gradient(135deg, #ff1744, #ff6b9d);
+            color: white;
+            box-shadow: 0 5px 20px rgba(255, 23, 68, 0.4);
+        }
+
+        .btn-yes:hover {
+            transform: scale(1.1);
+            box-shadow: 0 8px 30px rgba(255, 23, 68, 0.6);
+        }
+
+        .btn-no {
+            background: rgba(255, 255, 255, 0.3);
+            color: white;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.2);
+            position: relative;
+        }
+
+        .btn-no:hover {
+            transform: scale(0.95);
+        }
+
+        .pleading-text {
+            margin-top: 20px;
+            font-size: 1.3rem;
+            color: #ffe0e9;
+            display: none;
+            animation: shake 0.5s;
+        }
+
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            25% { transform: translateX(-10px); }
+            75% { transform: translateX(10px); }
+        }
+
+        /* Popup */
+        .popup-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.8);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            z-index: 1000;
+            animation: fadeIn 0.5s;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        .popup {
+            background: linear-gradient(135deg, #ff1744, #ff6b9d);
+            padding: 60px;
+            border-radius: 30px;
+            text-align: center;
+            max-width: 600px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+            animation: scaleIn 0.5s;
+            position: relative;
+        }
+
+        @keyframes scaleIn {
+            from { transform: scale(0.5); opacity: 0; }
+            to { transform: scale(1); opacity: 1; }
+        }
+
+        .popup h2 {
+            font-size: 3rem;
+            color: white;
+            margin-bottom: 20px;
+        }
+
+        .popup p {
+            font-size: 1.5rem;
+            color: white;
+            line-height: 1.8;
+            margin-bottom: 30px;
+        }
+
+        .popup-hearts {
+            position: absolute;
+            font-size: 3rem;
+            animation: float 3s infinite;
+        }
+
+        .popup-hearts:nth-child(1) { top: 10px; left: 10px; animation-delay: 0s; }
+        .popup-hearts:nth-child(2) { top: 10px; right: 10px; animation-delay: 0.5s; }
+        .popup-hearts:nth-child(3) { bottom: 10px; left: 10px; animation-delay: 1s; }
+        .popup-hearts:nth-child(4) { bottom: 10px; right: 10px; animation-delay: 1.5s; }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-20px); }
+        }
+
+        .close-popup {
+            background: white;
+            color: #ff1744;
+            padding: 12px 30px;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            font-size: 1.1rem;
+            font-weight: bold;
+            transition: transform 0.3s;
+        }
+
+        .close-popup:hover {
+            transform: scale(1.1);
+        }
+
+        /* Memories section */
+        .memories-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin-top: 30px;
+        }
+
+        .memory-item {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(5px);
+            border-radius: 15px;
+            padding: 20px;
+            text-align: center;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .memory-item span {
+            font-size: 3rem;
+            display: block;
+            margin-bottom: 10px;
+        }
+
+        .memory-item h3 {
+            font-size: 1.3rem;
+            margin-bottom: 10px;
+            color: #ffe0e9;
+        }
+
+        .memory-item p {
+            font-size: 1rem;
+            color: white;
+        }
+
+        @media (max-width: 768px) {
+            .hero-section h1 {
+                font-size: 2.5rem;
+            }
+            
+            .glass-card h2, .photo-section h2, .valentine-card h2 {
+                font-size: 2rem;
+            }
+            
+            .popup h2 {
+                font-size: 2rem;
+            }
+            
+            .popup p {
+                font-size: 1.2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Floating hearts and petals -->
+    <div class="floating-hearts" id="floatingElements"></div>
+
+    <div class="container">
+        <!-- Hero Section -->
+        <div class="hero-section">
+            <div class="hero-overlay">
+                <h1>💕 Happy Valentine's Day 💕</h1>
+                <p>To the most amazing person in my life</p>
+            </div>
+        </div>
+
+        <!-- Why I Love You Card -->
+        <div class="glass-card">
+            <h2>Why I Love You ❤️</h2>
+            <p>
+                Every moment with you feels like a dream come true. Your smile lights up my darkest days, 
+                and your laughter is the sweetest melody I've ever heard. You make my world brighter, 
+                my heart fuller, and my life infinitely better. I am so grateful for every second we spend together.
+            </p>
+        </div>
+        <div class="photo-section">
+            <h2>You Mean Everything to Me 🌹</h2>
+            <div class="photo-container">
+                <img src="flower.jpg">
+            </div>
+        </div>
+        <div class="glass-card">
+            <h2>Our Beautiful Journey 🌸</h2>
+            <div class="memories-grid">
+                <div class="memory-item">
+                    <span>💑</span>
+                    <h3>First Date</h3>
+                    <p>5<sup>th</sup> August, 2025, the first day we kissed. I remember this day like it was yesterday.</sup></p>
+                </div>
+                <div class="memory-item">
+                    <span>😄</span>
+                    <h3>First Laugh</h3>
+                    <p>Ever since we started talking, laughing has bee part of us. You always find a way of making me happy and joyful even when I feel down.</p>
+                </div>
+                <div class="memory-item">
+                    <span>🌟</span>
+                    <h3>Every Day</h3>
+                    <p>You make ordinary moments extraordinary</p>
+                </div>
+                <div class="memory-item">
+                    <span>💖</span>
+                    <h3>Forever</h3>
+                    <p>My hope and prayer is to have you for myself or the rest of our lives. </p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Final Love Note -->
+        <div class="glass-card">
+            <h2>My Promise to You 💍</h2>
+            <p>
+                I promise to always cherish you, support your dreams, make you laugh when you're down, 
+                and love you with all my heart. You are my best friend, my partner, and my everything. 
+                Thank you for being you, and thank you for letting me be part of your life.
+            </p>
+        </div>
+
+        <!-- Valentine Question Card -->
+        <div class="valentine-card">
+            <h2>Will You Be My Valentine? 💝</h2>
+            <div class="button-container">
+                <button class="btn btn-yes" onclick="handleYes()">Yes! 💕</button>
+                <button class="btn btn-no" onclick="handleNo()">No</button>
+            </div>
+            <div class="pleading-text" id="pleadingText"></div>
+        </div>
+    </div>
+
+    <!-- Success Popup -->
+    <div class="popup-overlay" id="popupOverlay">
+        <div class="popup">
+            <div class="popup-hearts">💕</div>
+            <div class="popup-hearts">💕</div>
+            <div class="popup-hearts">💕</div>
+            <div class="popup-hearts">💕</div>
+            <h2>Now that's my Carolina. 🎉</h2>
+            <p>
+                This means the absolute world to me! You've just made me the happiest person alive. 
+                I can't wait to spend this Valentine's Day and every day after with you. 
+                You are my everything, and I love you more than words can express! ❤️💕💖
+            </p>
+            <button class="close-popup" onclick="closePopup()">Close 💝</button>
+        </div>
+    </div>
+
+    <!-- EmailJS SDK -->
+    <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/@emailjs/browser@3/dist/email.min.js"></script>
+    
+    <script>
+        (function(){
+            emailjs.init('C-l6nCE-o51nbBwJl'); 
+        })();
+
+        const floatingContainer = document.getElementById('floatingElements');
+        const pleadingMessages = [
+            "Please? 🥺",
+            "Are you sure? My heart is breaking... 💔",
+            "I promise to be the best Valentine ever! 🌹",
+            "Just one chance Carolina? Pretty please? 🙏",
+            "Think about all our amazing memories! 💭",
+            "You're making me sad... 😢",
+            "I'll do anything! Just say yes! 💕",
+            "Don't break my heart on Valentine's Day! 💝",
+            "Naaaaaku mwa😢usinifanyie hivo"
+        ];
+        let noClickCount = 0;
+
+        function createFloatingElement(isHeart) {
+            const element = document.createElement('div');
+            element.className = isHeart ? 'heart' : 'petal';
+            if (isHeart) {
+                element.innerHTML = '❤️';
+            }
+            element.style.left = Math.random() * 100 + '%';
+            element.style.animationDelay = Math.random() * 5 + 's';
+            element.style.animationDuration = (Math.random() * 3 + 6) + 's';
+            floatingContainer.appendChild(element);
+
+            setTimeout(() => {
+                element.remove();
+            }, 9000);
+        }
+
+        // Generate hearts and petals continuously
+        setInterval(() => {
+            createFloatingElement(Math.random() > 0.5);
+        }, 300);
+
+        function handleNo() {
+            const pleadingText = document.getElementById('pleadingText');
+            pleadingText.style.display = 'block';
+            pleadingText.textContent = pleadingMessages[noClickCount % pleadingMessages.length];
+            pleadingText.style.animation = 'none';
+            setTimeout(() => {
+                pleadingText.style.animation = 'shake 0.5s';
+            }, 10);
+            noClickCount++;
+
+            // Make the "No" button smaller and move it
+            const noBtn = event.target;
+            const currentScale = 1 - (noClickCount * 0.1);
+            if (currentScale > 0.3) {
+                noBtn.style.transform = `scale(${currentScale})`;
+            }
+            
+            // Randomly move the button
+            const randomX = (Math.random() - 0.5) * 100;
+            const randomY = (Math.random() - 0.5) * 50;
+            noBtn.style.position = 'relative';
+            noBtn.style.left = randomX + 'px';
+            noBtn.style.top = randomY + 'px';
+        }
+
+        function handleYes() {
+            // Send email notification
+            sendEmailNotification();
+            
+            // Show popup
+            document.getElementById('popupOverlay').style.display = 'flex';
+            
+            // Create celebration hearts
+            for (let i = 0; i < 50; i++) {
+                setTimeout(() => {
+                    createFloatingElement(true);
+                }, i * 50);
+            }
+        }
+
+        function sendEmailNotification() {
+            // Get current date and time
+            const now = new Date();
+            const dateTime = now.toLocaleString();
+
+            // Email parameters
+            const templateParams = {
+                to_email: 'wambuakelvin14@gmail.com', // REPLACE with your email
+                message: 'She said YES to being your Valentine! 💕',
+                date_time: dateTime,
+                from_name: 'Valentine Website'
+            };
+
+            // Send email using EmailJS
+            emailjs.send("service_6ugxok8","template_fvcftpu", templateParams)
+                .then(function(response) {
+                    console.log('Email sent successfully!', response.status, response.text);
+                }, function(error) {
+                    console.log('Email failed to send...', error);
+                });
+        }
+
+        function closePopup() {
+            document.getElementById('popupOverlay').style.display = 'none';
+        }
+
+        // Initial batch of floating elements
+        for (let i = 0; i < 20; i++) {
+            setTimeout(() => {
+                createFloatingElement(Math.random() > 0.5);
+            }, i * 200);
+        }
+    </script>
+</body>
+</html>
